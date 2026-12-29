@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<title>CSV Preflight | Local CSV Validator</title>
+<style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142837;background:#f4f7f8;font-size:16px;line-height:1.5;--navy:#172c3a;--teal:#00665a;--muted:#52636f;--line:#d3dee3}
+*{box-sizing:border-box}body{margin:0}main{max-width:1130px;margin:0 auto;padding:30px 22px 50px}header{background:var(--navy);color:#fff;padding:19px 22px}.bar{max-width:1086px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-weight:800;font-size:20px;letter-spacing:-.6px}.tag{font-size:12px;color:#c1e1d8;border:1px solid #557b75;padding:4px 9px;border-radius:99px}.intro{margin:0 0 24px}.eyebrow{font-weight:750;font-size:12px;color:var(--teal);letter-spacing:1.4px;text-transform:uppercase}h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.13;letter-spacing:-1.6px;margin:8px 0 12px;max-width:800px}h2{font-size:1.15rem;margin:0 0 9px}p{margin:0 0 12px}.sub{color:var(--muted);max-width:770px}.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 16px #112d3910}.section-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.step{border-radius:8px;background:#e4f2ee;color:#07584d;font-weight:800;padding:3px 10px;font-size:14px}.section-top h2{margin:0}.drop{border:2px dashed #86aaa6;border-radius:10px;background:#f3faf8;text-align:center;padding:16px 10px;margin-bottom:12px}.drop.over{background:#d9f3e9;border-color:var(--teal)}.drop strong{display:block;color:var(--teal);margin-bottom:6px}.micro{font-size:13px;color:var(--muted)}textarea{width:100%;min-height:210px;resize:vertical;border:1px solid #b9cbd1;border-radius:9px;padding:12px;font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#183545;background:#fbfcfd;tab-size:2}label{font-weight:700;font-size:14px;display:block;margin-bottom:5px}select,input[type=number]{font:inherit;border:1px solid #b9cbd1;border-radius:8px;padding:8px;background:white;color:var(--navy);width:100%}.controls{display:flex;gap:12px;margin:12px 0}.controls>*{flex:1;min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,.file-button{border:1px solid #bdccd0;border-radius:8px;background:white;color:#173844;font:650 14px system-ui;padding:10px 13px;cursor:pointer;display:inline-block;text-decoration:none;line-height:1.35}button:hover,.file-button:hover{background:#edf4f3}button.primary{background:var(--teal);color:white;border-color:var(--teal);padding:13px 22px;font-size:16px}button.primary:hover{background:#004e45}button[disabled]{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible,.file-button:focus-within{outline:3px solid #57bbaa;outline-offset:2px}.file-button input{position:absolute;width:1px;height:1px;opacity:0}.run{margin:16px 0;display:flex;align-items:center;gap:15px;flex-wrap:wrap}.result{margin-top:15px}.status{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:800;background:#e9eff1;color:#42545e}.status.pass{background:#ddf3e7;color:#075332}.status.fail{background:#ffe6e2;color:#9a271c}.result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#f3f7f8;border-radius:10px;padding:11px}.stat strong{display:block;font-size:24px;line-height:1.1;color:#183642;font-variant-numeric:tabular-nums}.stat span{font-size:13px;color:var(--muted)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:#52636f}td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}td:nth-child(2){font-family:ui-monospace,monospace;color:#2d5261;overflow-wrap:anywhere}.hint{padding:13px;background:#edf6f4;border-radius:9px;color:#2a554e;font-size:14px}footer{margin:26px 0 0;color:var(--muted);font-size:13px}a{color:var(--teal);font-weight:650}#file-status,#notice{margin-top:6px;overflow-wrap:anywhere}.danger{color:#a12822}[hidden]{display:none!important}@media(max-width:700px){main{padding:22px 14px 35px}.grid{grid-template-columns:1fr}.panel{padding:15px}.stats{gap:5px}.stat{padding:8px}.stat strong{font-size:20px}textarea{min-height:170px}.actions>button{flex:1}.run .primary{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">CSV <span style="color:#8dd8c3">Preflight</span></div><div class="tag">LOCAL-FIRST · OPEN SOURCE</div></div></header>
+<main>
+<section class="intro"><div class="eyebrow">Data import safety check</div><h1>Catch CSV errors before they become import errors.</h1><p class="sub">Check your data against a schema, find malformed records and duplicate IDs, and get a report without sending your CSV anywhere. No account, dependencies, or server.</p></section>
+<div class="grid">
+<section class="panel" aria-labelledby="data-title"><div class="section-top"><span class="step">1</span><h2 id="data-title">Choose your CSV</h2></div>
+<div id="drop" class="drop"><strong>Drop a CSV here</strong><label class="file-button">Choose file<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values"></label><div id="file-status" class="micro" role="status">UTF-8 file, up to 10 MB. Or paste below.</div></div>
+<label for="csv">CSV content</label><textarea id="csv" spellcheck="false" placeholder="id,name,quantity&#10;A01,Widget,3"></textarea>
+<div class="actions"><button type="button" id="sample-good">Load valid example</button><button type="button" id="sample-bad">Load failing example</button><button type="button" id="clear">Clear</button></div>
+</section>
+<section class="panel" aria-labelledby="rules-title"><div class="section-top"><span class="step">2</span><h2 id="rules-title">Define your rules</h2></div><p class="micro">List column names in <strong>required</strong>, <strong>nonblank</strong>, and <strong>unique</strong>. Both of the latter must also be required.</p>
+<label for="schema">Schema (JSON)</label><textarea id="schema" spellcheck="false"></textarea>
+<div class="controls"><div><label for="delimiter">Delimiter</label><select id="delimiter"><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="tab">Tab</option><option value="|">Pipe (|)</option></select></div><div><label for="limit">Maximum details</label><input id="limit" type="number" min="1" max="1000" value="100"></div></div><p class="hint">Set <code>allow_extra</code> to <code>true</code> to accept extra columns. Header whitespace is trimmed; names are case-sensitive.</p><button id="reset-schema" type="button">Restore example schema</button>
+</section>
+</div>
+<div class="run"><button type="button" class="primary" id="validate">Validate CSV</button><span class="micro">Your data is processed in your browser. Diagnostics omit cell values and header names.</span></div>
+<p id="notice" role="alert" class="danger" hidden></p>
+<section class="panel result" aria-labelledby="results-title"><div class="result-head"><div class="section-top"><span class="step">3</span><h2 id="results-title">Validation report</h2><span id="badge" class="status">NOT RUN</span></div><button type="button" id="download" disabled>Download JSON</button></div><div class="stats"><div class="stat"><strong id="rows">—</strong><span>Records checked</span></div><div class="stat"><strong id="issues">—</strong><span>Issues found</span></div><div class="stat"><strong id="shown">—</strong><span>Details shown</span></div></div><div id="summary" class="hint" role="status" aria-live="polite">Load an example or choose your own file to get started.</div><div class="table-wrap" id="table-wrap" hidden><table><thead><tr><th scope="col">Line</th><th scope="col">Check</th><th scope="col">Details</th></tr></thead><tbody id="details"></tbody></table></div></section>
+<footer><a href="https://github.com/Shadowjb070/csv-preflight">Source code and CLI on GitHub</a> · MIT licensed · v0.2.0. This is an import preflight, not a complete data-quality or spreadsheet security system. The web tool reads data into memory; avoid huge files. Download reports may reveal record counts and positions.</footer>
+</main>
+<script id="validator-core">
+"use strict";
+const CSVPreflight = (() => {
+  const own = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
+  const ordered = values => [...values].sort();
+  const trim = s => s.trim();
+  function validateSchema(schema) {
+    if (!schema || typeof schema !== "object" || Array.isArray(schema)) throw new Error("Schema must be an object.");
+    const allowed = new Set(["required","nonblank","unique","allow_extra"]);
+    if (Object.keys(schema).some(k=>!allowed.has(k))) throw new Error("Unknown schema keys.");
+    for (const k of ["required","nonblank","unique"]) {
+      const a=own(schema,k)?schema[k]:[];
+      if(!Array.isArray(a)||a.some(v=>typeof v!=="string"||!v||v!==trim(v))||new Set(a).size!==a.length) throw new Error(k+" must be a list of distinct nonempty column names.");
+    }
+    const req=new Set(schema.required||[]);
+    for (const k of ["nonblank","unique"]) if((schema[k]||[]).some(v=>!req.has(v))) throw new Error(k+" columns must also be required.");
+    if(own(schema,"allow_extra")&&typeof schema.allow_extra!=="boolean") throw new Error("allow_extra must be true or false.");
+    return schema;
+  }
+  // Generate records to avoid storing a second full grid. Quoted newlines stay in fields.
+  function* records(text, delimiter=",") {
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+    let line=1,start=1,fields=[],cell="",mode="start",touched=false;
+    for(let i=0;i<text.length;i++){
+      let ch=text[i];
+      if(ch==="\r"||ch==="\n"){
+        const newline=ch==="\r"&&text[i+1]==="\n"?(i++,"\r\n"):ch;
+        if(mode==="quoted"){cell+=newline;line++;continue;}
+        yield {line:start,cells:touched||fields.length||mode!=="start"?[...fields,cell]:[]};
+        line++;start=line;fields=[];cell="";mode="start";touched=false;continue;
+      }
+      touched=true;
+      if(mode==="quoted"){
+        if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++;}else mode="closed";}
+        else cell+=ch;
+      }else if(ch===delimiter){fields.push(cell);cell="";mode="start";}
+      else if(mode==="closed"){yield {line,error:true};return;}
+      else if(mode==="start"&&ch==='"'){mode="quoted";}
+      else{cell+=ch;mode="unquoted";}
+    }
+    if(mode==="quoted"){yield {line,error:true};return;}
+    if(touched||fields.length||mode!=="start")yield {line:start,cells:[...fields,cell]};
+  }
+  function inspect(text,schema,delimiter=",",limit=100){
+    validateSchema(schema);
+    if(![",",";","\t","|"].includes(delimiter))throw new Error("Invalid delimiter.");
+    if(!Number.isInteger(limit)||limit<1||limit>1000)throw new Error("Maximum details must be 1–1000.");
+    const issues=[];let count=0,rows=0;const add=(code,line,detail)=>{count++;if(issues.length<limit)issues.push({code,line,detail});};
+    const required=new Set(schema.required||[]),nonblank=new Set(schema.nonblank||[]),unique=new Set(schema.unique||[]);
+    const iterator=records(text,delimiter);const first=iterator.next();
+    if(!first.done&&first.value.error)add("parse_error",first.value.line,"CSV syntax error.");
+    else if(first.done||!first.value.cells.length)add("missing_header",1,"A nonempty header row is required.");
+    else{
+      const header=first.value.cells.map(trim);
+      if(header.includes(""))add("blank_header",1,"One or more column names are blank.");
+      if(new Set(header).size!==header.length)add("duplicate_header",1,"Column names must be unique after trimming.");
+      [...required].forEach((x,i)=>{if(!header.includes(x))add("missing_column",1,"Required schema column #"+(i+1)+" is missing.");});
+      if(schema.allow_extra===false)header.forEach((x,i)=>{if(!required.has(x))add("extra_column",1,"Unexpected column at position "+(i+1)+".");});
+      const indices=new Map(header.map((x,i)=>[x,i]));
+      const seen=new Map([...unique].filter(x=>indices.has(x)).map(x=>[x,new Set()]));
+      for(const record of iterator){
+        if(record.error){add("parse_error",record.line,"CSV syntax error.");break;}
+        const row=record.cells;if(!row.length)continue;rows++;
+        if(row.length!==header.length){add("row_width",record.line,"Expected "+header.length+" cells; found "+row.length+".");continue;}
+        for(const k of ordered([...nonblank].filter(x=>indices.has(x)))){const i=indices.get(k);if(!trim(row[i]))add("blank_required",record.line,"Empty value in column "+(i+1)+".");}
+        for(const k of ordered(seen.keys())){const i=indices.get(k),v=trim(row[i]);if(!v)continue;if(seen.get(k).has(v))add("duplicate_value",record.line,"Repeated value in column "+(i+1)+".");else seen.get(k).add(v);}
+      }
+    }
+    return {ok:count===0,rows_checked:rows,issue_count:count,issues,truncated:count>issues.length};
+  }
+  return {validateSchema,records,inspect};
+})();
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const exampleSchema=JSON.stringify({required:["id","name","quantity"],nonblank:["id","name"],unique:["id"],allow_extra:false},null,2);
+const good="id,name,quantity\nA01,Sample widget,3\nA02,\"Sample bracket, large\",5\n";
+const bad="quantity,id,name\n3,A01,Sample widget\n5,A01,\n2,A03,Sample bracket,extra\n";
+let last=null, generation=0, reading=false;
+$("schema").value=exampleSchema;
+function notice(message=""){$("notice").textContent=message;$("notice").hidden=!message;}
+function resetReport(){
+  last=null;notice();$("badge").textContent="NOT RUN";$("badge").className="status";
+  for(const id of ["rows","issues","shown"])$(id).textContent="—";
+  $("summary").textContent="Ready to validate. Results will appear here.";
+  $("details").replaceChildren();$("table-wrap").hidden=true;$("download").disabled=true;
+}
+function sample(content){generation++;reading=false;$("validate").disabled=false;$("file").value="";$("csv").value=content;$("schema").value=exampleSchema;$("delimiter").value=",";$("file-status").textContent="Example loaded (fictional data).";resetReport();}
+$("sample-good").addEventListener("click",()=>sample(good));
+$("sample-bad").addEventListener("click",()=>sample(bad));
+$("clear").addEventListener("click",()=>{generation++;reading=false;$("validate").disabled=false;$("file").value="";$("csv").value="";$("file-status").textContent="UTF-8 file, up to 10 MB. Or paste below.";resetReport();});
+$("reset-schema").addEventListener("click",()=>{$("schema").value=exampleSchema;resetReport();});
+for(const id of ["csv","schema","delimiter","limit"])$(id).addEventListener("input",()=>{if(id==="csv"){generation++;reading=false;$("validate").disabled=false;}resetReport();});
+async function loadFile(file){
+  if(!file)return;
+  const token=++generation;
+  resetReport();
+  reading=false;$("validate").disabled=false;
+  if(file.size>10*1024*1024){notice("Choose a UTF-8 file up to 10 MB.");$("file").value="";return;}
+  reading=true;$("validate").disabled=true;$("file-status").textContent="Reading file locally…";
+  try{
+    const content=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+    if(token!==generation)return;
+    $("csv").value=content;$("file-status").textContent="File read locally ("+file.size.toLocaleString()+" bytes).";
+  }catch{if(token===generation){notice("Could not read that file as UTF-8; previous content retained.");$("file-status").textContent="File not loaded.";}}
+  finally{if(token===generation){reading=false;$("validate").disabled=false;}}
+}
+$("file").addEventListener("change",e=>loadFile(e.target.files[0]));
+$("drop").addEventListener("dragover",e=>{e.preventDefault();$("drop").classList.add("over");});
+$("drop").addEventListener("dragleave",()=>$("drop").classList.remove("over"));
+$("drop").addEventListener("drop",e=>{e.preventDefault();$("drop").classList.remove("over");loadFile(e.dataTransfer.files[0]);});
+$("validate").addEventListener("click",()=>{
+  if(reading)return;
+  resetReport();
+  try{
+    if(new TextEncoder().encode($("csv").value).length>10*1024*1024)throw new Error("CSV content exceeds the 10 MB input limit.");
+    let schema;try{schema=JSON.parse($("schema").value);}catch{throw new Error("Schema must be valid JSON.");}
+    last=CSVPreflight.inspect($("csv").value,schema,$("delimiter").value==="tab"?"\t":$("delimiter").value,Number($("limit").value));
+    $("badge").className="status "+(last.ok?"pass":"fail");$("badge").textContent=last.ok?"PASS":"FAIL";
+    $("rows").textContent=last.rows_checked.toLocaleString();$("issues").textContent=last.issue_count.toLocaleString();$("shown").textContent=last.issues.length.toLocaleString();
+    $("summary").textContent=last.ok?"No issues found under your current rules.":"Review the issues below before importing."+(last.truncated?" Some details were omitted; increase maximum details to see more.":"");
+    const rows=document.createDocumentFragment();
+    for(const issue of last.issues){
+      const tr=document.createElement("tr");
+      for(const v of [issue.line,issue.code,issue.detail]){const td=document.createElement("td");td.textContent=v;tr.append(td);}
+      rows.append(tr);
+    }
+    $("details").replaceChildren(rows);$("table-wrap").hidden=!last.issues.length;$("download").disabled=false;
+  }catch(err){notice(err instanceof Error?err.message:"Validation failed.");}
+});
+$("download").addEventListener("click",()=>{
+  if(!last)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)+"\n"],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="csv-preflight-report.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>
+</body>
+</html>

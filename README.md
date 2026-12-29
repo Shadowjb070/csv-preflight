@@ -4,6 +4,10 @@ A small, local command-line tool for checking CSV files against a schema **befor
 
 CSV Preflight reads files locally, uses the Python standard library, and never modifies the input. Diagnostics intentionally omit data-cell values and actual header names.
 
+## Browser application
+
+Open [docs/index.html](docs/index.html) after downloading the repository. The standalone file includes the full validator, editable schema, drag-and-drop input, examples and a JSON report export. It runs locally on modern desktop and mobile browsers without network requests for validation. UTF-8 inputs up to 10 MB and 1–1000 report details are supported.
+
 ## Quick start
 
 Requires Python 3.10 or newer. Clone or download the repository, then run from its root:
@@ -44,11 +48,12 @@ This is an import preflight, not a complete data-quality system. It does not val
 
 ```sh
 python -m unittest discover -s tests -v
+node tests/test_browser.cjs
 ```
 
 ## Contributions
 
-Issues and pull requests are welcome. Use invented CSV fixtures, never real customer or financial data. Include a failing test when reporting parser behavior, and document any CLI or schema change. This is an initial 0.1 release candidate; there are no adoption or production-readiness claims.
+Issues and pull requests are welcome. Use invented CSV fixtures, never real customer or financial data. Include a failing test when reporting parser behavior, and document any CLI or schema change. This is an early-stage open-source project; there are no adoption or production-readiness claims.
 
 ## License
 
