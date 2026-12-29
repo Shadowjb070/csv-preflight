@@ -6,6 +6,8 @@ CSV Preflight reads files locally, uses the Python standard library, and never m
 
 ## Browser application
 
+**[Try CSV Preflight in your browser](https://shadowjb070.github.io/csv-preflight/)** — no sign-in or installation required.
+
 Open [docs/index.html](docs/index.html) after downloading the repository. The standalone file includes the full validator, editable schema, drag-and-drop input, examples and a JSON report export. It runs locally on modern desktop and mobile browsers without network requests for validation. UTF-8 inputs up to 10 MB and 1–1000 report details are supported.
 
 ## Quick start
