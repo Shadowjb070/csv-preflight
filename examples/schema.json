@@ -1,0 +1,6 @@
+{
+  "required": ["id", "name", "quantity"],
+  "nonblank": ["id", "name"],
+  "unique": ["id"],
+  "allow_extra": false
+}
